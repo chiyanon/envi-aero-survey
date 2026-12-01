@@ -101,6 +101,21 @@ console.log('Missions');
   ok(big.ok && big.flight.batteries > 1 && big.flight.splits.length === big.flight.batteries - 1, `large area needs ${big.flight.batteries} batteries`);
 }
 
+console.log('Added equipment (Phantom 4 Pro/Advanced, L1, H20T, Sequoia)');
+{
+  const P = D.platforms, Cm = D.cameras;
+  ok(P.dji_p4pro && P.dji_p4adv && P.dji_p4pro.cameras.every((c) => Cm[c]) && P.dji_p4adv.cameras.every((c) => Cm[c]), 'Phantom 4 Pro / Advanced reference valid cameras');
+  ok(['l1_rgb', 'h20t_wide', 'h20t_ir'].every((c) => P.dji_m350_p1.cameras.includes(c) && P.dji_m300_p1.cameras.includes(c)), 'L1 and H20T available on M300 / M350');
+  const g = (c, h) => (h * Cm[c].sw / Cm[c].iw) / Cm[c].f * 100;
+  ok(near(100 / g('p4pro', 100), 36.5, 0.3), `Phantom 4 Pro GSD = H/${(100 / g('p4pro', 100)).toFixed(1)} (DJI: H/36.5)`);
+  ok(near(g('sequoia', 120), 11.3, 0.2), `Sequoia GSD at 120 m ${g('sequoia', 120).toFixed(1)} cm`);
+  ok(near(g('h20t_ir', 100), 8.89, 0.05), `H20T thermal GSD at 100 m ${g('h20t_ir', 100).toFixed(2)} cm`);
+  const r = UAV.planner.plan(Object.assign({}, base, { platform: P.dji_m350_p1, camera: Cm.h20t_ir }));
+  ok(r.ok && r.warnings.some((w) => /Thermal mapping/.test(w.msg)), 'thermal payload note appears as a planner warning');
+  const sq = UAV.planner.plan(Object.assign({}, base, { platform: P.dji_p4pro, camera: Cm.sequoia }));
+  ok(sq.ok && sq.warnings.some((w) => /Multispectral/.test(w.msg)), 'Sequoia triggers multispectral guidance');
+}
+
 console.log('Environment');
 {
   // Sun at solar noon on equinox at equator ≈ 90°; NOAA reference: Bangkok 2024-06-21 12:00 +07 ≈ elev 80°

@@ -522,6 +522,7 @@
     if (lowFront) warn('caution', `${lowFront} photos (${((100 * lowFront) / photos.length).toFixed(0)} %) fall > 5 % below the target front overlap because of terrain.`);
     if (lowSide) warn('caution', `${lowSide} photos (${((100 * lowSide) / photos.length).toFixed(0)} %) fall > 5 % below the target side overlap because of terrain.`);
     if (C.shutter === 'rolling') warn('info', 'Rolling-shutter camera: keep speed low or enable rolling-shutter correction in processing (Pix4D / Metashape).');
+    if (C.note) warn('info', C.note);
     if (/RE|NIR/.test(C.bands)) warn('info', 'Multispectral: capture the calibration reflectance panel before and after the flight; fly within ±2 h of solar noon.');
     if (isFW && lineSpacing < 2 * (P.turnRadius || 50)) warn('info', `Line spacing ${lineSpacing.toFixed(0)} m < turn diameter — the autopilot will use loop/skip turns (accounted for in time).`);
     if (batteries > 1) warn('info', `${batteries} batteries required (${splits.length} swap${splits.length > 1 ? 's' : ''}) with ${(reserve * 100).toFixed(0)} % reserve.`);

@@ -167,6 +167,8 @@ Exports `UAV.data = { cameras, platforms, terrains, shutters, georef }`.
 | `mb` | MB | storage per capture (all bands) |
 | `bands` | — | text; a regex on `RE` or `NIR` marks multispectral |
 | `custom` | bool | editable through the custom-camera form |
+| `thermal` | bool | optional; marks a thermal (LWIR) camera |
+| `note` | text | optional; shown as an `info` warning on every plan that uses this camera, for payload-specific guidance (e.g. L1 LiDAR not modelled, thermal overlap advice) |
 
 **Platform record:**
 
@@ -629,6 +631,7 @@ Import the KMZ into DJI Pilot 2 and run it in the simulator. Confirm photo captu
 1. Add a record to `cameras` in `data.js` with the **true** focal length. Convert from a 35 mm equivalent with `f = f_eq · diag_sensor / 43.27`.
 2. Add its id to the `cameras` list of each compatible platform.
 3. Sanity-check it: GSD at 100 m should match the manufacturer's figure.
+4. If the payload needs special advice, such as a LiDAR or thermal unit where only part of the sensor is planned, set `note`. The planner shows it as an `info` warning.
 
 ### Add a platform
 
@@ -764,3 +767,4 @@ Push `{id, group, title, html}` into `topics` in `help.js`. Link to it from anyw
 | 2026-11-13 | Exact-value inputs for overlap and flight direction; light (default) and dark themes; built-in help system |
 | 2026-11-13 | Renamed to **EnviAeroSurvey: Mahidol University**; fair-use guardrails (`guard.js`); GitHub Pages deployment |
 | 2026-11-13 | Repository and site renamed to **envi-aero-survey**; this developer guide added |
+| 2026-12-01 | Added DJI Phantom 4 Pro / Pro V2.0 and Phantom 4 Advanced; payloads Zenmuse L1 (RGB), Zenmuse H20T (wide, thermal) and Parrot Sequoia; camera `note` field surfaced as a planner warning. Sequoia focal length (3.98 mm) and pixel pitch (3.75 µm) come from the Pix4D camera database / EXIF, not a Parrot datasheet; H20T wide sensor size is derived from 4056 px × 1.55 µm |

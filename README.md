@@ -52,8 +52,8 @@ Commercial use would need paid plans from the providers: Esri, a commercial tile
 | Area | Details |
 |---|---|
 | **Mission types** | Area grid (orthomosaic and DSM), double grid / crosshatch (3D, urban, stockpiles), corridor (roads, rail, pipelines, power lines) |
-| **Platforms** | DJI M3E, M4E, M3M, Phantom 4 RTK, M350 RTK, M300 RTK · Autel EVO II Pro RTK · Freefly Astro · WingtraOne Gen II · eBee X · Quantum Trinity Pro · custom multirotor or fixed-wing |
-| **Payloads** | Zenmuse P1 (24/35/50 mm), M3E/M4E 4/3", M3M RGB and multispectral, P4RTK 1", Sony RX1R II / a6100 / UMC-R10C / ILX-LR1, S.O.D.A. 3D, Aeria X, MicaSense RedEdge-P / Altum-PT, custom |
+| **Platforms** | DJI M3E, M4E, M3M, Phantom 4 RTK, Phantom 4 Pro / Pro V2.0, Phantom 4 Advanced, M350 RTK, M300 RTK · Autel EVO II Pro RTK · Freefly Astro · WingtraOne Gen II · eBee X · Quantum Trinity Pro · custom multirotor or fixed-wing |
+| **Payloads** | Zenmuse P1 (24/35/50 mm), M3E/M4E 4/3", M3M RGB and multispectral, Phantom 4 RTK / Pro / Advanced 1", Zenmuse L1 (RGB camera), Zenmuse H20T (wide and thermal), Sony RX1R II / a6100 / UMC-R10C / ILX-LR1, S.O.D.A. 3D, Aeria X, MicaSense RedEdge-P / Altum-PT, Parrot Sequoia, custom |
 | **Scene types** | Open, agriculture, forest, urban, mountain, mine/quarry, coastal/water, snow/sand. Each one sets the recommended overlap, obstacle/canopy height, terrain-following default, wind-shear exponent and field tips |
 | **Terrain** | AWS Terrain Tiles DEM (SRTM / NED / EU-DEM blend), z10–15 depending on area size, bilinear sampling |
 | **Environment** | NOAA sun position with a best-light window, Open-Meteo forecast (wind, gust, temperature, cloud, rain), power-law wind shear, ISA density altitude, battery temperature derating |
